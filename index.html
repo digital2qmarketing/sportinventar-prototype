@@ -293,14 +293,11 @@ a{color:inherit}
 .ambient-how .ambient-snowcat{width:100%;height:auto}
 #how .section-head,#how .steps,#how .track{position:relative;z-index:1}
 @media(min-width:1024px){.ambient-how{position:absolute;right:0;top:-18px;margin:0;z-index:0}}
-.calc-intro{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);margin-bottom:clamp(28px,4vw,48px)}
-.calc-intro .section-head{margin:0}
-.ambient-cablecar{flex:0 0 min(32%,340px);pointer-events:none}
+.block--gear{position:relative}
+.ambient-cablecar{position:absolute;right:20px;top:14px;width:min(34%,196px);pointer-events:none}
 .ambient-cablecar svg{display:block;width:100%;height:auto;overflow:visible}
-@media(max-width:767px){
-  .calc-intro{position:relative}
-  .calc-intro .eyebrow{min-height:64px;padding-right:42%}
-  .ambient-cablecar{position:absolute;right:0;top:0;width:min(40%,130px)}
+@media(max-width:439px){
+  .ambient-cablecar{top:62px;right:14px;width:min(30%,calc(100% - 196px))}
 }
 #geo .section-head{margin-bottom:6px}
 .ambient-band--gondola{height:clamp(70px,8vw,108px);margin-bottom:var(--gap)}
@@ -885,55 +882,53 @@ a{color:inherit}
 
 <section class="section section--tint" id="calc" data-tz="calc" style="padding-top:0">
   <div class="container">
-    <div class="calc-intro">
-      <div class="section-head">
-        <span class="eyebrow">Расчёт и заявка</span>
-        <h2>Посчитайте и оставьте заявку</h2>
-        <p>Цена считается сразу, без телефона. Точную стоимость и время передачи подтвердит менеджер.</p>
-      </div>
-      <div class="ambient-cablecar" aria-hidden="true">
-        <svg viewBox="0 0 340 186" focusable="false" stroke="#120f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <defs>
-            <linearGradient id="liftGlass" x2=".28" y2="1">
-              <stop stop-color="#66ffcc"/><stop offset=".54" stop-color="#50dafa"/><stop offset="1" stop-color="#4f79ff"/>
-            </linearGradient>
-            <linearGradient id="liftShell" x2=".7" y2="1">
-              <stop stop-color="#946cff"/><stop offset=".45" stop-color="#6633ff"/><stop offset="1" stop-color="#3610b9"/>
-            </linearGradient>
-            <linearGradient id="liftCable">
-              <stop stop-color="#120f3d" stop-opacity="0"/><stop offset=".22" stop-color="#120f3d"/>
-              <stop offset=".78" stop-color="#120f3d"/><stop offset="1" stop-color="#120f3d" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path d="M2 3L338 87M2 13L338 97" stroke="url(#liftCable)" stroke-width="2.5"/>
-          <g class="ambient-cablecar__ride">
-            <g transform="translate(170 50) rotate(14.04)">
-              <rect x="-32" y="-7" width="64" height="14" rx="6" fill="#5341ad"/>
-              <circle cx="-22" r="6" fill="#99ff00"/><circle cx="22" r="6" fill="#99ff00"/>
-              <path d="M-11 0H11" stroke="#bcaeff"/>
-            </g>
-            <path d="M170 50L161 73Q158 82 169 89" stroke-width="10"/>
-            <path d="M170 50L161 73Q158 82 169 89" stroke="#8070de" stroke-width="4"/>
-            <path d="M148 91L149 84 171 78 196 85 198 92Z" fill="#040082"/>
-            <path d="M106 112Q109 104 118 101L169 84Q174 82 181 84L223 97Q234 101 238 116Q247 151 228 166L173 179 119 171Q94 161 106 112Z" fill="url(#liftShell)"/>
-            <path d="M106 142L166 130 171 178 119 170Q107 163 106 142Z" fill="#4520be" stroke="none"/>
-            <path d="M104 141Q101 111 117 103L174 85 222 99Q240 105 240 143L166 131Z" fill="url(#liftGlass)"/>
-            <path d="M112 135Q112 114 121 108L154 98 136 135Z" fill="#276dbe" stroke="none"/>
-            <path d="M120 111L132 106 119 134 112 135ZM178 92L192 96 175 128 168 127ZM202 99L208 101 191 132 185 131Z" fill="#eaffff" opacity=".8" stroke="none"/>
-            <path d="M174 86Q163 101 166 133M135 99Q128 111 129 138M206 95Q215 110 214 139M104 142L166 131 240 143" stroke-width="4.5"/>
-            <path d="M106 149L166 138 238 149" stroke="#99ff00" stroke-width="4"/>
-            <path d="M119 170L177 160 228 166 173 179Z" fill="#040082"/>
-            <path d="M148 169L174 165 198 168" stroke="#7659f5" stroke-width="2"/>
-            <path d="M117 153L145 148M120 158L134 156" stroke="#ad95ff" stroke-width="2"/>
-            <path d="M112 105L171 85 222 99" stroke="#120f3d" stroke-width="5"/>
-            <path d="M119 101L171 84 211 95" stroke="#e2dbff" stroke-width="2.2"/>
-          </g>
-        </svg>
-      </div>
+    <div class="section-head">
+      <span class="eyebrow">Расчёт и заявка</span>
+      <h2>Посчитайте и оставьте заявку</h2>
+      <p>Цена считается сразу, без телефона. Точную стоимость и время передачи подтвердит менеджер.</p>
     </div>
     <div class="calc">
       <form class="calc__form" id="calc-form" novalidate>
-        <div class="block">
+        <div class="block block--gear">
+          <div class="ambient-cablecar" aria-hidden="true">
+            <svg viewBox="0 0 340 186" focusable="false" stroke="#120f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <defs>
+                <linearGradient id="liftGlass" x2=".28" y2="1">
+                  <stop stop-color="#66ffcc"/><stop offset=".54" stop-color="#50dafa"/><stop offset="1" stop-color="#4f79ff"/>
+                </linearGradient>
+                <linearGradient id="liftShell" x2=".7" y2="1">
+                  <stop stop-color="#946cff"/><stop offset=".45" stop-color="#6633ff"/><stop offset="1" stop-color="#3610b9"/>
+                </linearGradient>
+                <linearGradient id="liftCable">
+                  <stop stop-color="#120f3d" stop-opacity="0"/><stop offset=".22" stop-color="#120f3d"/>
+                  <stop offset=".78" stop-color="#120f3d"/><stop offset="1" stop-color="#120f3d" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M2 3L338 87M2 13L338 97" stroke="url(#liftCable)" stroke-width="2.5"/>
+              <g class="ambient-cablecar__ride">
+                <g transform="translate(170 50) rotate(14.04)">
+                  <rect x="-32" y="-7" width="64" height="14" rx="6" fill="#5341ad"/>
+                  <circle cx="-22" r="6" fill="#99ff00"/><circle cx="22" r="6" fill="#99ff00"/>
+                  <path d="M-11 0H11" stroke="#bcaeff"/>
+                </g>
+                <path d="M170 50L161 73Q158 82 169 89" stroke-width="10"/>
+                <path d="M170 50L161 73Q158 82 169 89" stroke="#8070de" stroke-width="4"/>
+                <path d="M148 91L149 84 171 78 196 85 198 92Z" fill="#040082"/>
+                <path d="M106 112Q109 104 118 101L169 84Q174 82 181 84L223 97Q234 101 238 116Q247 151 228 166L173 179 119 171Q94 161 106 112Z" fill="url(#liftShell)"/>
+                <path d="M106 142L166 130 171 178 119 170Q107 163 106 142Z" fill="#4520be" stroke="none"/>
+                <path d="M104 141Q101 111 117 103L174 85 222 99Q240 105 240 143L166 131Z" fill="url(#liftGlass)"/>
+                <path d="M112 135Q112 114 121 108L154 98 136 135Z" fill="#276dbe" stroke="none"/>
+                <path d="M120 111L132 106 119 134 112 135ZM178 92L192 96 175 128 168 127ZM202 99L208 101 191 132 185 131Z" fill="#eaffff" opacity=".8" stroke="none"/>
+                <path d="M174 86Q163 101 166 133M135 99Q128 111 129 138M206 95Q215 110 214 139M104 142L166 131 240 143" stroke-width="4.5"/>
+                <path d="M106 149L166 138 238 149" stroke="#99ff00" stroke-width="4"/>
+                <path d="M119 170L177 160 228 166 173 179Z" fill="#040082"/>
+                <path d="M148 169L174 165 198 168" stroke="#7659f5" stroke-width="2"/>
+                <path d="M117 153L145 148M120 158L134 156" stroke="#ad95ff" stroke-width="2"/>
+                <path d="M112 105L171 85 222 99" stroke="#120f3d" stroke-width="5"/>
+                <path d="M119 101L171 84 211 95" stroke="#e2dbff" stroke-width="2.2"/>
+              </g>
+            </svg>
+          </div>
           <p class="block__title"><span class="block__n">1</span>Что и как везём</p>
           <div class="field"><span class="field__label">Количество комплектов</span>
             <div class="stepper"><button type="button" id="c-minus" aria-label="Меньше комплектов">−</button><output id="c-places" aria-live="polite">1</output><button type="button" id="c-plus" aria-label="Больше комплектов">+</button></div>
