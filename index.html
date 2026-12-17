@@ -77,6 +77,7 @@ a{color:inherit}
 .header--solid .mobile-nav__phone{border-top-color:var(--c-line)}
 @media(max-width:1180px){.header__nav{display:none}.header__phone{margin-left:auto}.header__burger{display:inline-flex}}
 @media(max-width:560px){.header__in{gap:10px}.header__phone{display:none}.header .btn{margin-left:auto;padding:0 14px}.header__logo{width:88px}.header__product{font-size:23px;padding-left:10px}}
+@media(max-width:359px){.header__in,.header__brand{gap:6px}.header__logo{width:76px}.header .btn{padding-inline:9px}.header__product{padding-left:6px}}
 
 /* buttons */
 .btn{--btn-bg:var(--c-violet);--btn-fg:var(--c-white);--btn-bg-hover:var(--c-violet-hover);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--control-h);padding:0 24px;border:0;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);font:600 1rem/1 var(--f-text);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
@@ -292,9 +293,15 @@ a{color:inherit}
 .ambient-how .ambient-snowcat{width:100%;height:auto}
 #how .section-head,#how .steps,#how .track{position:relative;z-index:1}
 @media(min-width:1024px){.ambient-how{position:absolute;right:0;top:-18px;margin:0;z-index:0}}
-#gear .section-head{margin-bottom:4px}
-.ambient-band--drag{height:clamp(56px,6.4vw,82px);margin-bottom:var(--gap)}
-.ambient-drag{width:100%;height:100%}
+.gear-intro{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);margin-bottom:clamp(28px,4vw,48px)}
+.gear-intro .section-head{margin:0}
+.ambient-cablecar{flex:0 0 min(32%,340px);pointer-events:none}
+.ambient-cablecar svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:767px){
+  .gear-intro{position:relative}
+  .gear-intro .eyebrow{min-height:64px;padding-right:42%}
+  .ambient-cablecar{position:absolute;right:0;top:0;width:min(40%,130px)}
+}
 #geo .section-head{margin-bottom:6px}
 .ambient-band--gondola{height:clamp(70px,8vw,108px);margin-bottom:var(--gap)}
 .ambient-gondola{width:100%;height:100%}
@@ -313,12 +320,11 @@ a{color:inherit}
 .gear__item::after{right:8px;top:-7px;width:62px;height:18px}
 .summary::after{right:18px;top:-9px;width:86px;height:22px;filter:none}
 @media(max-width:639px){.trust li::after,.steps li::after{width:62px;height:17px;top:-7px;right:8px}.geo__list li::after{width:44px;height:13px;top:-5px;right:5px}.gear__item::after{width:52px;height:15px;top:-6px}.summary::after{width:68px;height:18px;top:-8px;right:14px}}
-@media(max-width:639px){.ambient-band--drag,.ambient-band--gondola,.ambient-how,.ambient-flags,.ambient-net{display:none}.geo__list li::after,.gear__item::after{display:none}}
+@media(max-width:639px){.ambient-band--gondola,.ambient-how,.ambient-flags,.ambient-net{display:none}.geo__list li::after,.gear__item::after{display:none}}
 @keyframes snowcatDrive{from{transform:translateX(-6%)}to{transform:translateX(-69.75%)}}
 @keyframes snowcatWheel{to{transform:rotate(-900deg)}}
 @keyframes snowcatTread{to{stroke-dashoffset:204}}
 @keyframes ambientSpin{to{transform:rotate(360deg)}}
-@keyframes ambientDash{to{stroke-dashoffset:-34}}
 @keyframes ambientBlink{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes ambientFlake{
   0%{offset-distance:0%;opacity:0}
@@ -327,8 +333,8 @@ a{color:inherit}
 }
 .ambient-cannon__flake{offset-rotate:0deg;offset-distance:var(--phase)}
 @keyframes ambientChairRide{0%{transform:translate(0,0) rotate(-2.2deg)}100%{transform:translate(7px,1px) rotate(2.2deg)}}
+@keyframes cableRide{from{transform:translate(-38px,-9.5px)}to{transform:translate(38px,9.5px)}}
 @keyframes ambientGondolaRide{0%{transform:translateX(-8px) rotate(-2deg)}100%{transform:translateX(8px) rotate(2deg)}}
-@keyframes ambientDragRide{0%{transform:translate(-8px,0)}100%{transform:translate(8px,0)}}
 @keyframes ambientFlagWave{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
 @keyframes ambientPowder{0%,100%{transform:translateY(0) scale(1);opacity:.92}50%{transform:translateY(-1.5px) scale(1.025);opacity:1}}
 @keyframes ambientNetGlow{0%,100%{opacity:.76}50%{opacity:1}}
@@ -341,9 +347,8 @@ a{color:inherit}
   .ambient-on .ambient-snowcat__wheel{transform-box:fill-box;transform-origin:center;animation:snowcatWheel var(--drive)}
   .ambient-on .ambient-snowcat__track{animation:snowcatTread var(--drive)}
   .ambient-on .ambient-snowcat__beacon{animation:ambientBlink 2.8s ease-in-out infinite}
+  .ambient-on .ambient-cablecar__ride{animation:cableRide 11s ease-in-out infinite alternate}
   .ambient-on .ambient-gondola__cabin{transform-box:fill-box;transform-origin:top center;animation:ambientGondolaRide 8s ease-in-out infinite alternate}
-  .ambient-on .ambient-drag__tbar{animation:ambientDragRide 5.8s ease-in-out infinite alternate}
-  .ambient-on .ambient-drag__rope{animation:ambientDash 2s linear infinite}
   .ambient-on .ambient-flag{transform-box:fill-box;transform-origin:left center;animation:ambientFlagWave 3.8s ease-in-out infinite alternate}
   .ambient-on .ambient-net__mesh{animation:ambientNetGlow 6s ease-in-out infinite alternate}
   .ambient-on .slope__moguls{animation:ambientMogul 7s ease-in-out infinite alternate}
@@ -782,33 +787,51 @@ a{color:inherit}
 
 <section class="section" id="gear" data-tz="gear">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Что везём</span>
-      <h2>Всё для катания — от лыж до ботинок</h2>
-      <p>Горнолыжное и сноубордическое снаряжение, а также другое спортивное снаряжение для горнолыжки. Один чехол с лыжами или сноубордом — один комплект (<span data-price="firstPlace"></span>).</p>
-    </div>
-    <div class="ambient-band ambient-band--drag ambient-drift" data-drift="-7" aria-hidden="true">
-      <svg class="ambient-drag" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMid slice" focusable="false">
-        <path d="M0 78 C120 68 250 76 380 74 C600 64 820 82 1030 72 C1100 69 1160 73 1200 76 V90 H0Z" fill="#f4f3fc"/>
-        <path d="M0 84 C180 77 340 83 520 80 C720 77 920 86 1200 81" fill="none" stroke="#c9bcff" stroke-width="2" opacity=".75"/>
-        <path d="M100 44 Q600 68 1100 40" fill="none" stroke="#c9bcff" stroke-width="2.6" stroke-dasharray="8 6" class="ambient-drag__rope"/>
-        <g transform="translate(390 0)">
-          <path d="M0 86 L0 34 M-12 86 L0 52 M12 86 L0 52 M-15 84 H15" fill="none" stroke="#120f3d" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M-17 31 H17" stroke="#6633ff" stroke-width="6" stroke-linecap="round"/><circle cx="-14" cy="27" r="5.5" fill="#99ff00" stroke="#120f3d" stroke-width="2"/><circle cx="14" cy="27" r="5.5" fill="#66ffcc" stroke="#120f3d" stroke-width="2"/>
-          <path d="M-18 30 C-13 23 -1 22 4 25 C9 22 18 25 20 30Z" fill="#f4f3fc"/>
-          <rect x="-13" y="79" width="26" height="8" rx="4" fill="#6633ff"/><path d="M-8 83 H8" stroke="#99ff00" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(810 0)">
-          <path d="M0 87 L0 34 M-12 87 L0 52 M12 87 L0 52 M-15 85 H15" fill="none" stroke="#120f3d" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M-17 31 H17" stroke="#6633ff" stroke-width="6" stroke-linecap="round"/><circle cx="-14" cy="27" r="5.5" fill="#66ffcc" stroke="#120f3d" stroke-width="2"/><circle cx="14" cy="27" r="5.5" fill="#99ff00" stroke="#120f3d" stroke-width="2"/>
-          <path d="M-18 30 C-13 23 -1 22 4 25 C9 22 18 25 20 30Z" fill="#f4f3fc"/>
-          <rect x="-13" y="80" width="26" height="8" rx="4" fill="#6633ff"/><path d="M-8 84 H8" stroke="#66ffcc" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(465 49)"><g class="ambient-drag__tbar" style="animation-delay:-1.2s"><path d="M0 0 L-8 22" fill="none" stroke="#120f3d" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="-8" cy="24" rx="21" ry="6.5" fill="#6633ff" stroke="#120f3d" stroke-width="2.4"/><ellipse cx="-8" cy="22" rx="17" ry="4.8" fill="#99ff00"/><ellipse cx="-11" cy="21" rx="7" ry="1.6" fill="#ffffff" opacity=".55"/><circle cx="-8" cy="20.5" r="4.4" fill="#f4f3fc" stroke="#120f3d" stroke-width="1.6"/><circle cx="0" cy="0" r="4" fill="#040082"/></g></g>
-        <g transform="translate(600 54)"><g class="ambient-drag__tbar" style="animation-delay:-3.1s"><path d="M0 0 L-4 24" fill="none" stroke="#120f3d" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="-4" cy="26" rx="21" ry="6.5" fill="#6633ff" stroke="#120f3d" stroke-width="2.4"/><ellipse cx="-4" cy="24" rx="17" ry="4.8" fill="#66ffcc"/><ellipse cx="-7" cy="23" rx="7" ry="1.6" fill="#ffffff" opacity=".55"/><circle cx="-4" cy="22.5" r="4.4" fill="#f4f3fc" stroke="#120f3d" stroke-width="1.6"/><circle cx="0" cy="0" r="4" fill="#040082"/></g></g>
-        <g transform="translate(735 51)"><g class="ambient-drag__tbar" style="animation-delay:-4.4s"><path d="M0 0 L6 23" fill="none" stroke="#120f3d" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="6" cy="25" rx="21" ry="6.5" fill="#6633ff" stroke="#120f3d" stroke-width="2.4"/><ellipse cx="6" cy="23" rx="17" ry="4.8" fill="#99ff00"/><ellipse cx="3" cy="22" rx="7" ry="1.6" fill="#ffffff" opacity=".55"/><circle cx="6" cy="21.5" r="4.4" fill="#f4f3fc" stroke="#120f3d" stroke-width="1.6"/><circle cx="0" cy="0" r="4" fill="#040082"/></g></g>
-      </svg>
-    </div>
+    <div class="gear-intro">
+      <div class="section-head">
+        <span class="eyebrow">Что везём</span>
+        <h2>Всё для катания — от лыж до ботинок</h2>
+        <p>Горнолыжное и сноубордическое снаряжение, а также другое спортивное снаряжение для горнолыжки. Один чехол с лыжами или сноубордом — один комплект (<span data-price="firstPlace"></span>).</p>
+      </div>
+      <div class="ambient-cablecar" aria-hidden="true">
+        <svg viewBox="0 0 340 186" focusable="false" stroke="#120f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <defs>
+            <linearGradient id="liftGlass" x2=".28" y2="1">
+              <stop stop-color="#66ffcc"/><stop offset=".54" stop-color="#50dafa"/><stop offset="1" stop-color="#4f79ff"/>
+            </linearGradient>
+            <linearGradient id="liftShell" x2=".7" y2="1">
+              <stop stop-color="#946cff"/><stop offset=".45" stop-color="#6633ff"/><stop offset="1" stop-color="#3610b9"/>
+            </linearGradient>
+            <linearGradient id="liftCable">
+              <stop stop-color="#120f3d" stop-opacity="0"/><stop offset=".22" stop-color="#120f3d"/>
+              <stop offset=".78" stop-color="#120f3d"/><stop offset="1" stop-color="#120f3d" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M2 3L338 87M2 13L338 97" stroke="url(#liftCable)" stroke-width="2.5"/>
+          <g class="ambient-cablecar__ride">
+            <g transform="translate(170 50) rotate(14.04)">
+              <rect x="-32" y="-7" width="64" height="14" rx="6" fill="#5341ad"/>
+              <circle cx="-22" r="6" fill="#99ff00"/><circle cx="22" r="6" fill="#99ff00"/>
+              <path d="M-11 0H11" stroke="#bcaeff"/>
+            </g>
+            <path d="M170 50L161 73Q158 82 169 89" stroke-width="10"/>
+            <path d="M170 50L161 73Q158 82 169 89" stroke="#8070de" stroke-width="4"/>
+            <path d="M148 91L149 84 171 78 196 85 198 92Z" fill="#040082"/>
+            <path d="M106 112Q109 104 118 101L169 84Q174 82 181 84L223 97Q234 101 238 116Q247 151 228 166L173 179 119 171Q94 161 106 112Z" fill="url(#liftShell)"/>
+            <path d="M106 142L166 130 171 178 119 170Q107 163 106 142Z" fill="#4520be" stroke="none"/>
+            <path d="M104 141Q101 111 117 103L174 85 222 99Q240 105 240 143L166 131Z" fill="url(#liftGlass)"/>
+            <path d="M112 135Q112 114 121 108L154 98 136 135Z" fill="#276dbe" stroke="none"/>
+            <path d="M120 111L132 106 119 134 112 135ZM178 92L192 96 175 128 168 127ZM202 99L208 101 191 132 185 131Z" fill="#eaffff" opacity=".8" stroke="none"/>
+            <path d="M174 86Q163 101 166 133M135 99Q128 111 129 138M206 95Q215 110 214 139M104 142L166 131 240 143" stroke-width="4.5"/>
+            <path d="M106 149L166 138 238 149" stroke="#99ff00" stroke-width="4"/>
+            <path d="M119 170L177 160 228 166 173 179Z" fill="#040082"/>
+            <path d="M148 169L174 165 198 168" stroke="#7659f5" stroke-width="2"/>
+            <path d="M117 153L145 148M120 158L134 156" stroke="#ad95ff" stroke-width="2"/>
+            <path d="M112 105L171 85 222 99" stroke="#120f3d" stroke-width="5"/>
+            <path d="M119 101L171 84 211 95" stroke="#e2dbff" stroke-width="2.2"/>
+          </g>
+        </svg>
+      </div>    </div>
     <div class="gear">
       <ul class="gear__list">
         <li class="gear__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="8" y="2" width="8" height="20" rx="4"/><path d="M10 8h4M10 16h4"/></svg><b>Сноуборд</b><span>в чехле, с креплениями</span></li>
