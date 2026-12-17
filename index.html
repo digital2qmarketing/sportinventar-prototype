@@ -945,13 +945,6 @@ a{color:inherit}
             <label class="field" id="f-phone"><span class="field__label">Телефон</span>
               <input class="input" id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"><span class="field__error">Нужен номер из 10 цифр после +7</span></label>
           </div>
-          <div class="field"><span class="field__label">Как удобнее связаться</span>
-            <div class="seg" role="radiogroup" aria-label="Как удобнее связаться">
-              <label><input type="radio" name="c-channel" value="call" checked><span>Звонок</span></label>
-              <label><input type="radio" name="c-channel" value="telegram"><span>Telegram</span></label>
-              <label><input type="radio" name="c-channel" value="max"><span>MAX</span></label>
-            </div>
-          </div>
           <label class="field"><span class="field__label">Комментарий <span class="field__opt">— необязательно</span></span>
             <textarea class="textarea" id="c-comment" placeholder="Адрес, название отеля, номер рейса, время или отдельная сумка с ботинками"></textarea></label>
           <input class="hp-field" type="text" id="c-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1219,7 +1212,6 @@ let trip = "one";
 let calcTouched = false;
 let leadSegment = "b2c";
 let isSubmitting = false;
-const CHANNEL_PHRASES = { call: "по телефону", telegram: "в Telegram", max: "в MAX" };
 
 function setTrip(val) {
   trip = val === "round" ? "round" : "one";
@@ -1272,7 +1264,7 @@ function calcState() {
     to: $("#c-to").value,
     dateFrom: $("#c-date-from").value,
     dateBack: trip === "round" ? $("#c-date-back").value : "",
-    channel: $("input[name=c-channel]:checked").value
+    channel: "call"
   };
 }
 function renderCalc() {
@@ -1419,8 +1411,7 @@ $("#calc-form").addEventListener("submit", e => {
     isSubmitting = false;
     $("#c-submit").disabled = false;
     const dir = s.trip === "round" ? "туда и обратно" : "в одну сторону";
-    const ch = CHANNEL_PHRASES[s.channel] || "по телефону";
-    $("#success-text").textContent = s.from + " → " + s.to + ", " + dir + ", " + places + " " + plural(places, "комплект", "комплекта", "комплектов") + ". Предварительно от " + rub(res.total) + ". Менеджер свяжется с вами " + ch + ", чтобы подтвердить точную стоимость и время передачи.";
+    $("#success-text").textContent = s.from + " → " + s.to + ", " + dir + ", " + places + " " + plural(places, "комплект", "комплекта", "комплектов") + ". Предварительно от " + rub(res.total) + ". Менеджер свяжется с вами по телефону, чтобы подтвердить точную стоимость и время передачи.";
     $$(".calc__form .block").forEach(b => { b.hidden = true; });
     $("#success").classList.add("is-on");
     $(".summary").hidden = true;
