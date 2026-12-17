@@ -56,7 +56,8 @@ a{color:inherit}
 .logo{display:block;line-height:0}.logo svg{width:100%;height:auto}
 .header__logo{width:112px;color:var(--c-white);transition:color .25s}
 .header--solid .header__logo{color:var(--c-violet)}
-.header__product{padding-left:14px;border-left:1.5px solid currentColor;font-size:var(--t-small);font-weight:600;line-height:1.1;white-space:nowrap}
+.header__product{padding-left:14px;border-left:1.5px solid var(--c-white);font:700 29px/.78 var(--f-display);letter-spacing:-.03em;color:#66ffff;-webkit-text-stroke:.035em;white-space:nowrap}
+.header--solid .header__product{color:#007aa3;border-color:var(--c-violet)}
 .header__nav{margin-left:auto}.header__nav ul{display:flex;gap:4px}
 .header__nav a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:var(--t-small)}
 .header__nav a:hover{background:rgba(255,255,255,.14)}.header--solid .header__nav a:hover{background:var(--c-surface)}
@@ -74,7 +75,7 @@ a{color:inherit}
 .mobile-nav__phone{margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18)}
 .header--solid .mobile-nav__phone{border-top-color:var(--c-line)}
 @media(max-width:1180px){.header__nav{display:none}.header__phone{margin-left:auto}.header__burger{display:inline-flex}}
-@media(max-width:560px){.header__in{gap:10px}.header__phone{display:none}.header .btn{margin-left:auto;padding:0 14px}.header__logo{width:88px}.header__product{font-size:var(--t-micro);padding-left:10px}}
+@media(max-width:560px){.header__in{gap:10px}.header__phone{display:none}.header .btn{margin-left:auto;padding:0 14px}.header__logo{width:88px}.header__product{font-size:23px;padding-left:10px}}
 
 /* buttons */
 .btn{--btn-bg:var(--c-violet);--btn-fg:var(--c-white);--btn-bg-hover:var(--c-violet-hover);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--control-h);padding:0 24px;border:0;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);font:600 1rem/1 var(--f-text);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
@@ -370,9 +371,9 @@ a{color:inherit}
 
 <header class="header" id="header" data-tz="header">
   <div class="container header__in">
-    <a class="header__brand" href="#top" aria-label="Баггаж Спорт, на главную">
+    <a class="header__brand" href="#top" aria-label="Баггаж SKI, на главную">
       <span class="logo header__logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="218.28 614.01 1483.66 299.88" fill="currentColor"><path d="M218.28 906.4L218.28 668.7L434.66 668.7L431.15 729.28L293.83 729.28L293.83 751.11L369.36 751.11C414.06 751.11 450.31 779.32 450.31 828.75C450.31 878.17 413.95 906.4 369.36 906.4C319 906.4 268.64 906.4 218.28 906.4M293.83 810.89L293.83 846.61L357.59 846.61C364.54 846.61 373.17 839.63 373.17 828.75C373.17 817.88 364.44 810.89 357.59 810.89L293.83 810.89"/><path d="M1506.25 906.4L1506.25 815.46L1484.11 815.46L1462.77 906.4L1386.28 906.4L1423.21 787.44L1386.26 668.69L1463.05 668.69L1484.11 759.64L1506.25 759.64L1506.25 668.69L1581.8 668.69L1581.82 759.64L1603.96 759.64L1625.01 668.69L1701.8 668.69L1664.94 787.21L1701.94 906.4L1625.44 906.4L1603.97 815.45L1581.82 815.45L1581.82 906.4L1506.25 906.4"/><path d="M1362.71 668.69L1362.71 817.37L1365.38 906.4L1292.88 906.4L1291.13 879.13L1285.97 879.13C1275.73 896.4 1248.9 913.89 1210 913.89C1133.4 913.89 1092.61 860.73 1092.47 787.55C1092.34 716.03 1132.11 659.61 1210 659.61C1245.6 659.61 1272.16 676.36 1282.03 699.15L1287.07 699.15L1290.35 668.69L1362.71 668.69M1229 723.39C1192.53 723.39 1171.07 750.38 1171.07 787.55C1171.07 830.7 1195.41 851.7 1228.99 851.7C1262.57 851.7 1286.92 830.71 1286.92 787.54C1286.92 749.04 1269.64 723.39 1229 723.39"/><path d="M951.28 906.4L920.27 744.86C913.24 708.24 940.86 679.26 978.53 675.63L1096.47 660.66L1093.14 732.88L1008.01 740.21C999.5 740.95 991.36 749.5 993.88 757.68L1039.46 906.41L951.28 906.4M956.81 628.11L1048.45 621.65L1048.88 651.51L962.48 657.84L956.81 628.11"/><path d="M794.36 620.47L885.97 614.01L886.4 643.87L800.03 650.2L794.36 620.47M788.52 906.4L757.52 737.21C750.81 700.54 778.11 671.61 815.79 668L930.97 653.01L930.97 724.92L844.24 734.12C835.75 735.02 827.63 743.4 830.1 751.6L876.69 906.4L788.52 906.4"/><path d="M732.68 668.69L732.68 817.37L735.35 906.4L662.85 906.4L661.1 879.13L655.94 879.13C645.7 896.4 618.87 913.89 579.97 913.89C503.37 913.89 462.57 860.73 462.44 787.55C462.31 716.03 502.08 659.61 579.97 659.61C615.57 659.61 642.13 676.36 652 699.15L657.04 699.15L660.32 668.69L732.68 668.69M598.97 723.39C562.5 723.39 541.04 750.38 541.04 787.55C541.04 830.7 565.38 851.7 598.96 851.7C632.54 851.7 656.89 830.71 656.89 787.54C656.89 749.04 639.61 723.39 598.97 723.39"/></svg></span>
-      <span class="header__product">Спорт<br>снаряжение</span>
+      <span class="header__product">SKI</span>
     </a>
     <nav class="header__nav" aria-label="Разделы">
       <ul>
