@@ -50,7 +50,7 @@ a{color:inherit}
 
 /* header */
 .header{position:sticky;top:0;z-index:50;background:var(--c-violet);color:var(--c-white);transition:background .25s,box-shadow .25s}
-.header:not(.header--scrolled){background:transparent}
+.header:not(.header--scrolled):not(.header--solid):not(:has(.mobile-nav.is-open)){background:transparent}
 .header--solid{background:var(--c-white);color:var(--c-ink);box-shadow:0 1px 0 var(--c-line)}
 .header__in{display:flex;align-items:center;gap:24px;height:var(--header-h)}
 .header__brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
@@ -66,7 +66,7 @@ a{color:inherit}
 .header__burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;background:transparent;color:inherit;cursor:pointer;flex:none}
 .header--solid .header__burger{border-color:var(--c-line)}
 .header__burger svg{width:22px;height:22px}
-.mobile-nav{display:none;border-top:1px solid rgba(255,255,255,.18);background:var(--c-violet);color:var(--c-white)}
+.mobile-nav{display:none;position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--header-h));overflow-y:auto;border-top:1px solid rgba(255,255,255,.18);background:var(--c-violet);color:var(--c-white)}
 .header--solid .mobile-nav{border-top-color:var(--c-line);background:var(--c-white);color:var(--c-ink)}
 .mobile-nav.is-open{display:block}
 .mobile-nav__in{display:grid;gap:6px;padding:14px var(--gutter) 20px}
@@ -1469,14 +1469,23 @@ $("#track").addEventListener("click", e => {
 $$("#track li")[2].click();
 
 /* header solid + mobile total */
-const hero = $(".hero"), calcSec = $("#calc");
-addEventListener("scroll", () => {
-  const header = $("#header");
+const header = $("#header"), calcSec = $("#calc");
+const violetBlocks = $$(".hero, .final");
+function updateHeader() {
+  const edge = header.getBoundingClientRect().bottom;
+  const onViolet = violetBlocks.some(block => {
+    const rect = block.getBoundingClientRect();
+    return rect.top <= edge && rect.bottom > edge;
+  });
   header.classList.toggle("header--scrolled", scrollY > 0);
-  header.classList.toggle("header--solid", hero.getBoundingClientRect().bottom <= header.offsetHeight);
+  header.classList.toggle("header--solid", !onViolet);
   const r = calcSec.getBoundingClientRect();
   $("#mobile-total").classList.toggle("is-on", r.top < innerHeight * .6 && r.bottom > innerHeight && !$("#success").classList.contains("is-on"));
-}, { passive: true });
+}
+addEventListener("scroll", updateHeader, { passive: true });
+addEventListener("resize", updateHeader);
+addEventListener("load", updateHeader);
+updateHeader();
 
 /* analytics stub: в бою — ym(ID,'reachGoal',name) и gtag('event',name,params) */
 function track(name, params) { (window.__events = window.__events || []).push({ name: name, ...params }); }
