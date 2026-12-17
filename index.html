@@ -250,18 +250,6 @@ a{color:inherit}
 .success h3{font-family:var(--f-display);font-size:var(--t-h3)}
 .success p{color:var(--c-ink-muted)}
 
-/* insurance, packaging & storage */
-.cards3{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{display:grid;gap:16px;align-content:start;padding:clamp(22px,2vw,32px);border-radius:var(--r-l);background:var(--c-white);border:1.5px solid var(--c-line);min-width:0}
-.card h3{font-family:var(--f-display)}
-.card p{color:var(--c-ink-muted)}
-.card a{color:var(--c-violet)}
-.card__big{font-family:var(--f-display);font-size:1.6rem;font-weight:600;color:var(--c-violet)!important;line-height:1.1}
-.card__list{display:grid;gap:8px}
-.card__list li{display:flex;gap:10px;font-size:var(--t-small)}
-.card__list li:before{content:"—";color:var(--c-violet);font-weight:600}
-.card__list a{color:var(--c-violet)}
-
 /* b2b */
 .b2b{display:grid;gap:var(--gap);align-items:center}@media(min-width:900px){.b2b{grid-template-columns:1.1fr 1fr}}
 .b2b__list{display:grid;gap:12px}
@@ -294,8 +282,8 @@ a{color:inherit}
 /* alpine ambient illustrations */
 :root{--snowcap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24'%3E%3Cpath d='M5 18C10 8 21 5 30 9 35 1 49 0 57 8 67 3 78 7 83 14 90 12 94 16 95 19 79 24 55 24 35 23 21 23 11 22 5 18Z' fill='%23fff'/%3E%3Cpath d='M5 18C12 22 24 23 35 23 55 24 79 24 95 19 82 26 50 27 29 25 18 24 9 22 5 18Z' fill='%23c9bcff' fill-opacity='.9'/%3E%3Cpath d='M22 11C25 7 31 5 36 8' fill='none' stroke='%2399ff00' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='10' r='2' fill='%2366ffcc'/%3E%3Ccircle cx='78' cy='16' r='1.3' fill='%23fff'/%3E%3C/svg%3E")}
 .ambient-band{display:flex;align-items:flex-end;width:100%;pointer-events:none;user-select:none;-webkit-user-select:none}
-.ambient-band svg,.ambient-how svg,.ambient-cablecar svg,.ambient-flags svg,.ambient-net svg{display:block;max-width:100%;overflow:visible}
-#how .container,#geo .container,#extra .container,#faq .container{position:relative}
+.ambient-band svg,.ambient-how svg,.ambient-flags svg,.ambient-net svg{display:block;max-width:100%;overflow:visible}
+#how .container,#geo .container,#faq .container{position:relative}
 .ambient-band--trust{justify-content:center;gap:clamp(8px,1.4vw,18px);margin-bottom:10px}
 .ambient-cannon{flex:none;width:clamp(158px,21vw,286px);height:auto}
 .ambient-chairlift{flex:1 1 200px;min-width:0;max-width:720px;width:100%;height:auto;margin-left:0}
@@ -310,10 +298,6 @@ a{color:inherit}
 #geo .section-head{margin-bottom:6px}
 .ambient-band--gondola{height:clamp(70px,8vw,108px);margin-bottom:var(--gap)}
 .ambient-gondola{width:100%;height:100%}
-.ambient-cablecar{width:clamp(236px,23vw,300px);margin:-8px 0 18px auto;pointer-events:none}
-.ambient-cablecar svg{width:100%;height:auto}
-#extra .section-head,#extra .cards3{position:relative;z-index:1}
-@media(min-width:1024px){.ambient-cablecar{position:absolute;right:var(--gutter);top:-24px;margin:0;z-index:0}}
 .ambient-net{padding-top:0!important;padding-bottom:0!important;margin-top:clamp(22px,3vw,38px);height:clamp(44px,5.6vw,68px);pointer-events:none}
 .ambient-net svg{width:100%;height:100%}
 #faq .section-head{margin-bottom:8px}
@@ -329,7 +313,7 @@ a{color:inherit}
 .gear__item::after{right:8px;top:-7px;width:62px;height:18px}
 .summary::after{right:18px;top:-9px;width:86px;height:22px;filter:none}
 @media(max-width:639px){.trust li::after,.steps li::after{width:62px;height:17px;top:-7px;right:8px}.geo__list li::after{width:44px;height:13px;top:-5px;right:5px}.gear__item::after{width:52px;height:15px;top:-6px}.summary::after{width:68px;height:18px;top:-8px;right:14px}}
-@media(max-width:639px){.ambient-band--drag,.ambient-band--gondola,.ambient-how,.ambient-cablecar,.ambient-flags,.ambient-net{display:none}.geo__list li::after,.gear__item::after{display:none}}
+@media(max-width:639px){.ambient-band--drag,.ambient-band--gondola,.ambient-how,.ambient-flags,.ambient-net{display:none}.geo__list li::after,.gear__item::after{display:none}}
 @keyframes snowcatDrive{from{transform:translateX(-6%)}to{transform:translateX(-69.75%)}}
 @keyframes snowcatWheel{to{transform:rotate(-900deg)}}
 @keyframes snowcatTread{to{stroke-dashoffset:204}}
@@ -345,7 +329,6 @@ a{color:inherit}
 @keyframes ambientChairRide{0%{transform:translate(0,0) rotate(-2.2deg)}100%{transform:translate(7px,1px) rotate(2.2deg)}}
 @keyframes ambientGondolaRide{0%{transform:translateX(-8px) rotate(-2deg)}100%{transform:translateX(8px) rotate(2deg)}}
 @keyframes ambientDragRide{0%{transform:translate(-8px,0)}100%{transform:translate(8px,0)}}
-@keyframes cableRide{from{transform:translate(-38px,-9.5px)}to{transform:translate(38px,9.5px)}}
 @keyframes ambientFlagWave{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
 @keyframes ambientPowder{0%,100%{transform:translateY(0) scale(1);opacity:.92}50%{transform:translateY(-1.5px) scale(1.025);opacity:1}}
 @keyframes ambientNetGlow{0%,100%{opacity:.76}50%{opacity:1}}
@@ -361,7 +344,6 @@ a{color:inherit}
   .ambient-on .ambient-gondola__cabin{transform-box:fill-box;transform-origin:top center;animation:ambientGondolaRide 8s ease-in-out infinite alternate}
   .ambient-on .ambient-drag__tbar{animation:ambientDragRide 5.8s ease-in-out infinite alternate}
   .ambient-on .ambient-drag__rope{animation:ambientDash 2s linear infinite}
-  .ambient-on .ambient-cablecar__ride{animation:cableRide 11s ease-in-out infinite alternate}
   .ambient-on .ambient-flag{transform-box:fill-box;transform-origin:left center;animation:ambientFlagWave 3.8s ease-in-out infinite alternate}
   .ambient-on .ambient-net__mesh{animation:ambientNetGlow 6s ease-in-out infinite alternate}
   .ambient-on .slope__moguls{animation:ambientMogul 7s ease-in-out infinite alternate}
@@ -389,7 +371,6 @@ a{color:inherit}
         <li><a href="#how">Как работает</a></li>
         <li><a href="#geo">Куда везём</a></li>
         <li><a href="#calc">Расчёт</a></li>
-        <li><a href="#extra">Страховка и хранение</a></li>
         <li><a href="#faq">Вопросы</a></li>
       </ul>
     </nav>
@@ -405,7 +386,6 @@ a{color:inherit}
       <a href="#gear">Что везём</a>
       <a href="#geo">Куда везём</a>
       <a href="#calc">Расчёт и заявка</a>
-      <a href="#extra">Страховка и хранение</a>
       <a href="#faq">Вопросы</a>
       <div class="mobile-nav__phone"><a data-tel="phoneFree" href="#contacts"></a></div>
     </div>
@@ -998,80 +978,6 @@ a{color:inherit}
         <p class="summary__note">Страховка включена. Цена предварительная — точную подтверждает менеджер. Хранение в сумму не входит. Заказ — не менее чем за <span data-fact="lead"></span>.</p>
         <a class="btn btn--accent btn--block" href="#contacts-block">Оставить заявку</a>
       </aside>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="extra" data-tz="extra">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Спокойствие</span>
-      <h2>Страховка, приёмка и хранение</h2>
-    </div>
-    <div class="ambient-cablecar" aria-hidden="true">
-      <svg viewBox="0 0 340 186" focusable="false" stroke="#120f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <defs>
-          <linearGradient id="liftGlass" x2=".28" y2="1">
-            <stop stop-color="#66ffcc"/><stop offset=".54" stop-color="#50dafa"/><stop offset="1" stop-color="#4f79ff"/>
-          </linearGradient>
-          <linearGradient id="liftShell" x2=".7" y2="1">
-            <stop stop-color="#946cff"/><stop offset=".45" stop-color="#6633ff"/><stop offset="1" stop-color="#3610b9"/>
-          </linearGradient>
-          <linearGradient id="liftCable">
-            <stop stop-color="#120f3d" stop-opacity="0"/><stop offset=".22" stop-color="#120f3d"/>
-            <stop offset=".78" stop-color="#120f3d"/><stop offset="1" stop-color="#120f3d" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M2 3L338 87M2 13L338 97" stroke="url(#liftCable)" stroke-width="2.5"/>
-        <g class="ambient-cablecar__ride">
-          <g transform="translate(170 50) rotate(14.04)">
-            <rect x="-32" y="-7" width="64" height="14" rx="6" fill="#5341ad"/>
-            <circle cx="-22" r="6" fill="#99ff00"/><circle cx="22" r="6" fill="#99ff00"/>
-            <path d="M-11 0H11" stroke="#bcaeff"/>
-          </g>
-          <path d="M170 50L161 73Q158 82 169 89" stroke-width="10"/>
-          <path d="M170 50L161 73Q158 82 169 89" stroke="#8070de" stroke-width="4"/>
-          <path d="M148 91L149 84 171 78 196 85 198 92Z" fill="#040082"/>
-          <path d="M106 112Q109 104 118 101L169 84Q174 82 181 84L223 97Q234 101 238 116Q247 151 228 166L173 179 119 171Q94 161 106 112Z" fill="url(#liftShell)"/>
-          <path d="M106 142L166 130 171 178 119 170Q107 163 106 142Z" fill="#4520be" stroke="none"/>
-          <path d="M104 141Q101 111 117 103L174 85 222 99Q240 105 240 143L166 131Z" fill="url(#liftGlass)"/>
-          <path d="M112 135Q112 114 121 108L154 98 136 135Z" fill="#276dbe" stroke="none"/>
-          <path d="M120 111L132 106 119 134 112 135ZM178 92L192 96 175 128 168 127ZM202 99L208 101 191 132 185 131Z" fill="#eaffff" opacity=".8" stroke="none"/>
-          <path d="M174 86Q163 101 166 133M135 99Q128 111 129 138M206 95Q215 110 214 139M104 142L166 131 240 143" stroke-width="4.5"/>
-          <path d="M106 149L166 138 238 149" stroke="#99ff00" stroke-width="4"/>
-          <path d="M119 170L177 160 228 166 173 179Z" fill="#040082"/>
-          <path d="M148 169L174 165 198 168" stroke="#7659f5" stroke-width="2"/>
-          <path d="M117 153L145 148M120 158L134 156" stroke="#ad95ff" stroke-width="2"/>
-          <path d="M112 105L171 85 222 99" stroke="#120f3d" stroke-width="5"/>
-          <path d="M119 101L171 84 211 95" stroke="#e2dbff" stroke-width="2.2"/>
-        </g>
-      </svg>
-    </div>
-    <div class="cards3">
-      <div class="card">
-        <h3>Страховка включена</h3>
-        <p>Каждый комплект фотографируем при приёмке и страхуем на полную стоимость.</p>
-        <ul class="card__list">
-          <li>Ответственность — с момента передачи до вручения</li>
-          <li>Статусы заявки — в личном кабинете</li>
-          <li>Отдельно платить за страховку не нужно</li>
-        </ul>
-        <p class="quick__note"><a href="https://baggage.ru/pages/guarantees" target="_blank" rel="noopener">Подробнее о гарантиях на baggage.ru</a></p>
-      </div>
-      <div class="card">
-        <h3>Приёмка и передача</h3>
-        <p>Заберём снаряжение там, где вам удобно, и зафиксируем состояние перед поездкой.</p>
-        <ul class="card__list">
-          <li>Стойка в аэропорту Сочи (сектор А) или курьер по любому адресу</li>
-          <li>Доставка день в день при заказе минимум за <span data-fact="lead"></span></li>
-          <li>Упакуйте снаряжение в чехол заранее — курьер только забирает и доставляет</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Хранение</h3>
-        <p class="card__big" data-fact="storage"></p>
-        <p>Хранение платное; стоимость уточнит менеджер. В сумму калькулятора хранение не входит.</p>
-      </div>
     </div>
   </div>
 </section>
