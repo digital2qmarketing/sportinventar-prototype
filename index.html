@@ -130,6 +130,28 @@ a{color:inherit}
 .quick__price small{color:var(--c-ink-muted);font-size:var(--t-small)}
 .quick__note{font-size:var(--t-micro);color:var(--c-ink-muted)}
 
+#stops{display:grid;gap:16px;min-width:0}
+.stop{display:grid;gap:16px;min-width:0;padding:clamp(14px,2vw,24px);border:1px solid var(--c-line);border-radius:16px;container-type:inline-size}
+.stop h3{font:600 18px/1.3 var(--f-text)}
+.stop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stop__row,.stop__edit{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px}
+.stop__address{display:flex;align-items:center;position:relative;min-width:0}
+.stop__address svg{position:absolute;left:14px;color:#8785ad}
+.stop__address .input{padding-left:46px;min-height:62px;border-radius:14px}
+.stop__slot,.stop__add{display:flex;align-items:center;cursor:pointer;background:white;font:14px/1.5 var(--f-text)}
+.stop__slot{justify-content:space-between;text-align:left;border:1.5px solid var(--c-line);border-radius:14px;padding:8px 14px;color:var(--c-ink)}
+.stop__slot:hover,.stop__slot[aria-expanded=true]{border-color:var(--c-violet)}
+.stop__time,.stop__slot svg{color:var(--c-ink-muted)}
+.stop__hint{margin-top:-6px}
+.stop__add{border:0;gap:8px;padding:4px 0;color:var(--c-violet);font-weight:600;justify-self:start}
+.stop__edit input{min-width:0}
+#stop-error{color:var(--c-error);font-size:var(--t-small)}
+@container (max-width:435px){
+  .stop__row,.stop__edit{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stop__address .input{min-height:52px}
+  .stop__slot span br{display:none}
+  .stop__time{display:inline-block}
+}
 /* form controls */
 .field{display:grid;gap:8px;min-width:0}
 .field__label{font-size:var(--t-small);font-weight:600}
@@ -946,12 +968,35 @@ a{color:inherit}
             <label class="field"><span class="field__label">Куда</span>
               <select class="select" id="c-to"></select></label>
           </div>
-          <div class="row2">
-            <label class="field" id="f-date-from"><span class="field__label">Дата доставки</span>
-              <input class="input" id="c-date-from" type="date"></label>
-            <label class="field" id="f-date-back" hidden><span class="field__label">Дата возврата <span class="field__opt">— необязательно</span></span>
+          <template id="stop-template">
+            <section class="stop">
+              <h3></h3>
+              <div class="stop__row">
+                <label class="stop__address">
+                  <svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <input class="input" placeholder="Адрес или название">
+                </label>
+                <button class="stop__slot" type="button" aria-expanded="false">
+                  <span><span class="stop__day"></span> <br><span class="stop__time"></span></span>
+                  <svg viewBox="0 0 24 24"><path d="M9 21H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2M7 1v5m8-5v5M2 9h9"/><circle cx="16" cy="16" r="6"/><path d="M16 13v3l2 1"/></svg>
+                </button>
+              </div>
+              <div class="stop__edit" hidden>
+                <label class="field"><span class="field__label">Дата</span><input class="input" type="date"></label>
+                <label class="field"><span class="field__label">Время в Сочи</span><select class="select"></select></label>
+              </div>
+              <p class="stop__hint field__hint">ⓘ Фактическое время доставки может отличаться от указанного интервала</p>
+              <button type="button" class="stop__add" aria-expanded="false">
+                <svg viewBox="0 0 24 24"><path d="M3 22V5q0-3 3-3h13q3 0 3 3v12q0 2-3 2H7Z M7 7h7M7 11h11M7 15h5"/></svg>
+                <span>Добавить комментарий</span>
+              </button>
+              <textarea class="textarea" hidden></textarea>
+            </section>
+          </template>
+          <div id="stops"></div>
+          <p id="stop-error" role="alert" hidden></p>
+          <label class="field" id="f-date-back" hidden><span class="field__label">Дата возврата <span class="field__opt">— необязательно</span></span>
               <input class="input" id="c-date-back" type="date"><span class="field__error">Дата возврата не может быть раньше доставки</span></label>
-          </div>
         </div>
 
         <div class="block" id="contacts-block">
@@ -1191,9 +1236,7 @@ function fillStatic() {
   $("#c-to").innerHTML = locOptions;
   $("#c-from").value = DATA.places[0];
   $("#c-to").value = DATA.places[3] || DATA.places[DATA.places.length - 1];
-  const today = new Date().toISOString().slice(0, 10);
-  $("#c-date-from").min = today;
-  $("#c-date-back").min = today;
+  resetStops();
 
   const t = DATA.tariff;
   const map = {
@@ -1267,6 +1310,83 @@ function renderGeo() {
   $("#geo-list").innerHTML = DATA.places.map(name => '<li>' + name + '</li>').join("");
 }
 
+/* Время в Сочи — UTC+3. Интервалы в прототипе предварительные. */
+const sochiNow = () => new Date(Date.now() + 3 * 3600000);
+const isoDay = date => date.toISOString().slice(0,10);
+const clockHour = h => String(h).padStart(2,"0") + ":00";
+function createStop(key, title) {
+  const box = $("#stop-template").content.firstElementChild.cloneNode(true);
+  const el = selector => box.querySelector(selector);
+  el("h3").textContent = title;
+  box.setAttribute("aria-label", title);
+  box.querySelectorAll("svg").forEach(svg => svg.setAttribute("aria-hidden","true"));
+  const address = el(".stop__address input"), date = el("input[type=date]"), hour = el("select"), comment = el("textarea");
+  address.setAttribute("aria-label", title + " — адрес или название");
+  comment.setAttribute("aria-label", title + " — комментарий");
+  comment.placeholder = key === "pickup" ? "Где встретить курьера" : "Кому передать снаряжение";
+  if (key === "pickup") el(".stop__hint").remove();
+  for(let h=0;h<24;h++) hour.add(new Option("с " + clockHour(h) + " до " + clockHour((h+1)%24), clockHour(h)));
+  function toggle(button, panel, open) {
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+  }
+  const slot = el(".stop__slot"), edit = el(".stop__edit"), add = el(".stop__add");
+  edit.id = key + "-schedule";
+  comment.id = key + "-comment";
+  slot.setAttribute("aria-controls",edit.id);
+  add.setAttribute("aria-controls",comment.id);
+  slot.onclick = () => toggle(slot, edit, edit.hidden);
+  function showComment(open) {
+    toggle(add,comment,open);
+    el(".stop__add span").textContent = open ? "Скрыть комментарий" : comment.value ? "Изменить комментарий" : "Добавить комментарий";
+  }
+  add.onclick = () => {showComment(comment.hidden); if(!comment.hidden) comment.focus();};
+  function update() {
+    const now = sochiNow();
+    date.min = isoDay(now);
+    now.setUTCDate(now.getUTCDate()+1);
+    el(".stop__day").textContent = !date.value ? "Выберите дату" : date.value===date.min ? "Сегодня" : date.value===isoDay(now) ? "Завтра" : date.value.split("-").reverse().join(".");
+    el(".stop__time").textContent = hour.selectedOptions[0].text;
+    $("#stop-error").hidden = true;
+  }
+  edit.onchange = update;
+  $("#stops").append(box);
+  return {address, date, hour, comment, showComment, update,
+    open() {
+      toggle(slot,edit,true);
+      edit.after($("#stop-error"));
+      date.focus({preventScroll:true});
+      edit.scrollIntoView({block:"center"});
+    },
+    reset(day,time) {date.value=day;hour.value=time;toggle(slot,edit,false);showComment(false);update();},
+    read() {return {address:address.value.trim(),date:date.value,from:hour.value,to:clockHour((hour.selectedIndex+1)%24),comment:comment.value.trim()};}
+  };
+}
+const pickup = createStop("pickup","Откуда забрать");
+const delivery = createStop("delivery","Куда доставить");
+function resetStops() {
+  const now = sochiNow();
+  const day = new Date(now);
+  if(now.getTime()+DATA.rules.leadTimeHours*3600000 > day.setUTCHours(19,0,0,0)) day.setUTCDate(day.getUTCDate()+1);
+  pickup.reset(isoDay(day),"19:00");
+  delivery.reset(isoDay(day),"22:00");
+  $("#c-date-back").min = delivery.date.value;
+}
+function validateStops() {
+  const start = stop => Date.parse(stop.date.value+"T"+stop.hour.value+":00+03:00");
+  const error = $("#stop-error");
+  let invalid;
+  if(!pickup.date.value || start(pickup)<Date.now()+DATA.rules.leadTimeHours*3600000) {
+    invalid=pickup;
+    error.textContent="Выберите время забора не раньше чем через " + fact("lead") + ".";
+  } else if(!delivery.date.value || start(delivery)<=start(pickup)) {
+    invalid=delivery;
+    error.textContent="Выберите дату и время доставки позже забора.";
+  }
+  error.hidden=!invalid;
+  if(invalid) invalid.open();
+  return !invalid;
+}
 /* --- полный калькулятор --- */
 function calcState() {
   return {
@@ -1274,7 +1394,9 @@ function calcState() {
     trip: trip,
     from: $("#c-from").value,
     to: $("#c-to").value,
-    dateFrom: $("#c-date-from").value,
+    dateFrom: delivery.date.value,
+    pickup: pickup.read(),
+    delivery: delivery.read(),
     dateBack: trip === "round" ? $("#c-date-back").value : "",
     channel: "call"
   };
@@ -1295,8 +1417,8 @@ function renderCalc() {
 $("#calc-form").addEventListener("change", e => {
   if (e.target.name === "c-trip") { setTrip(e.target.value); syncAll(true); }
   else if (e.target.id === "c-from" || e.target.id === "c-to") { renderCalc(); }
-  else if (e.target.id === "c-date-from" || e.target.id === "c-date-back") {
-    if ($("#c-date-from").value) $("#c-date-back").min = $("#c-date-from").value;
+  else if (e.target === delivery.date || e.target.id === "c-date-back") {
+    $("#c-date-back").min = delivery.date.value || isoDay(sochiNow());
     $("#f-date-back").classList.remove("field--invalid");
   }
   else if (e.target.id === "c-agree" && e.target.checked) $("#f-agree").classList.remove("check-wrap--invalid");
@@ -1307,6 +1429,10 @@ $("#c-swap").addEventListener("click", () => {
   const prev = $("#c-from").value;
   $("#c-from").value = $("#c-to").value;
   $("#c-to").value = prev;
+  for (const key of ["address","comment"]) {
+    [pickup[key].value,delivery[key].value]=[delivery[key].value,pickup[key].value];
+  }
+  for(const stop of [pickup,delivery]) stop.showComment(!!stop.comment.value);
   renderCalc();
 });
 
@@ -1373,6 +1499,8 @@ function buildLead(s, res) {
     channel: s.channel,
     from: s.from,
     to: s.to,
+    pickup: s.pickup,
+    delivery: s.delivery,
     dateFrom: s.dateFrom || null,
     dateBack: s.dateBack || null,
     comment: $("#c-comment").value.trim(),
@@ -1398,6 +1526,7 @@ $("#calc-form").addEventListener("submit", e => {
   if (isSubmitting) return;
   if ($("#c-hp").value) return; // скрытое поле-ловушка от спама
   const s = calcState();
+  if (!validateStops()) return;
   const dateBad = setInvalid("#f-date-back", s.trip === "round" && !!s.dateFrom && !!s.dateBack && s.dateBack < s.dateFrom);
   const nameBad = setInvalid("#f-name", !$("#c-name").value.trim());
   const phoneBad = setInvalid("#f-phone", $("#c-phone").value.replace(/\D/g, "").length !== 11);
@@ -1436,6 +1565,7 @@ $("#again").addEventListener("click", () => {
   $("#success").classList.remove("is-on");
   $(".summary").hidden = false;
   $("#calc-form").reset();
+  resetStops();
   places = 1;
   setTrip("one");
   leadSegment = "b2c";
