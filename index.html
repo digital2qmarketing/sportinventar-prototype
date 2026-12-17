@@ -168,7 +168,7 @@ a{color:inherit}
 
 /* sections */
 .section{padding-block:var(--section-y)}.section--tint{background:var(--c-surface)}
-.section--dark{background:var(--c-deep);color:var(--c-white)}
+.section--dark,.summary{background:linear-gradient(to bottom right,var(--c-violet),var(--c-deep));color:var(--c-white)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--t-micro);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c-violet)}
 .eyebrow:before{content:"";width:22px;height:4px;border-radius:2px;background:var(--gradient-brand)}
 .section--dark .eyebrow{color:var(--c-green-cold)}
@@ -229,7 +229,7 @@ a{color:inherit}
 .block{display:grid;gap:18px;padding:clamp(20px,2vw,28px);border-radius:var(--r-l);background:var(--c-white);min-width:0}
 .block__title{display:flex;align-items:center;gap:12px;font-size:1.125rem;font-weight:600}
 .block__n{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--c-violet);color:var(--c-white);font-family:var(--f-display);font-size:var(--t-small)}
-.summary{position:sticky;top:calc(var(--header-h) + 20px);display:grid;gap:16px;padding:clamp(20px,2vw,28px);border-radius:var(--r-l);background:linear-gradient(to bottom right,var(--c-violet),var(--c-deep));color:var(--c-white)}
+.summary{position:sticky;top:calc(var(--header-h) + 20px);display:grid;gap:16px;padding:clamp(20px,2vw,28px);border-radius:var(--r-l)}
 .summary__total{display:grid;gap:4px;padding-bottom:16px;border-bottom:1px solid #ffffff2e}
 .summary__total small{color:var(--c-on-violet-muted);font-size:var(--t-small)}
 .summary__total b{font-family:var(--f-display);font-size:clamp(2rem,1.4rem + 2vw,2.75rem);line-height:1}
@@ -947,7 +947,7 @@ a{color:inherit}
               <select class="select" id="c-to"></select></label>
           </div>
           <div class="row2">
-            <label class="field" id="f-date-from"><span class="field__label">Дата доставки <span class="field__opt">— необязательно</span></span>
+            <label class="field" id="f-date-from"><span class="field__label">Дата доставки</span>
               <input class="input" id="c-date-from" type="date"></label>
             <label class="field" id="f-date-back" hidden><span class="field__label">Дата возврата <span class="field__opt">— необязательно</span></span>
               <input class="input" id="c-date-back" type="date"><span class="field__error">Дата возврата не может быть раньше доставки</span></label>
