@@ -1207,8 +1207,31 @@ const DATA = {
 /* ======================================================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const rub = n => n.toLocaleString("ru-RU") + " ₽";
+const rub = n => n.toLocaleString("ru-RU") + "\u00a0₽";
+const priceFrom = n => "от\u00a0" + rub(n);
 const num = n => n.toLocaleString("ru-RU");
+
+/* Неразрывные пробелы только в текстах интерфейса. Значения полей и DATA не меняем. */
+const keepWithNext = new Set((
+  "в во к ко с со у о об обо на по за из изо из-за из-под от ото до для без под подо над надо " +
+  "при про через перед передо после между около вокруг кроме и а но или не ни"
+).split(" "));
+function formatCopy(text) {
+  return text.replace(/([а-яё]+(?:-[а-яё]+)*)[ \t]+/giu, (part, word) =>
+    keepWithNext.has(word.toLowerCase()) && word !== "А" ? word + "\u00a0" : part
+  ).replace(/(\d) (?=₽|руб\.|час|сут|комплект)/gu, "$1\u00a0");
+}
+
+function formatPageCopy() {
+  // Включая пробелы в конце узла перед ссылкой или подставленным числом.
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.data.includes(" ") || node.parentElement.closest("script,style,svg,select,textarea,[contenteditable]")) continue;
+    const text = formatCopy(node.data);
+    if (text !== node.data) node.data = text;
+  }
+  $$("[placeholder]").forEach(el => { el.placeholder = formatCopy(el.placeholder); });
+}
 
 function plural(n, one, few, many) {
   const n10 = n % 10, n100 = n % 100;
@@ -1233,7 +1256,7 @@ function fillStatic() {
 
   const locations = DATA.places.concat(["Другой адрес в Большом Сочи"]);
   for (const [selector, initial] of [["#c-from", DATA.contacts.airport], ["#c-to", "Красная Поляна"]]) {
-    $(selector).replaceChildren(...locations.map(name => new Option(name, name, name === initial, name === initial)));
+    $(selector).replaceChildren(...locations.map(name => new Option(formatCopy(name), name, name === initial, name === initial)));
   }
   resetStops();
 
@@ -1290,8 +1313,8 @@ function renderQuick() {
   $("#q-minus").disabled = places <= 1;
   $("#q-plus").disabled = places >= DATA.maxPositions;
   const res = calc(s);
-  $("#q-price").textContent = "от " + rub(res.total);
-  $("#q-caption").textContent = places + " " + plural(places, "комплект", "комплекта", "комплектов") + ", " + (s.trip === "round" ? "туда и обратно" : "в одну сторону");
+  $("#q-price").textContent = priceFrom(res.total);
+  $("#q-caption").textContent = formatCopy(places + " " + plural(places, "комплект", "комплекта", "комплектов") + ", " + (s.trip === "round" ? "туда и обратно" : "в одну сторону"));
 }
 $("#q-minus").addEventListener("click", () => { places = Math.max(1, places - 1); syncAll(false); });
 $("#q-plus").addEventListener("click", () => { places = Math.min(DATA.maxPositions, places + 1); syncAll(false); });
@@ -1323,7 +1346,7 @@ function createStop(key, title) {
   comment.setAttribute("aria-label", title + " — комментарий");
   comment.placeholder = key === "pickup" ? "Где встретить курьера" : "Кому передать снаряжение";
   if (key === "pickup") el(".stop__hint").remove();
-  for(let h=0;h<24;h++) hour.add(new Option("с " + clockHour(h) + " до " + clockHour((h+1)%24), clockHour(h)));
+  for(let h=0;h<24;h++) hour.add(new Option(formatCopy("с " + clockHour(h) + " до " + clockHour((h+1)%24)), clockHour(h)));
   function toggle(button, panel, open) {
     panel.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
@@ -1376,10 +1399,10 @@ function validateStops() {
   let invalid;
   if(!pickup.date.value || start(pickup)<Date.now()+DATA.rules.leadTimeHours*3600000) {
     invalid=pickup;
-    error.textContent="Выберите время забора не раньше чем через " + fact("lead") + ".";
+    error.textContent = formatCopy("Выберите время забора не раньше чем через " + fact("lead") + ".");
   } else if(!delivery.date.value || start(delivery)<=start(pickup)) {
     invalid=delivery;
-    error.textContent="Выберите дату и время доставки позже забора.";
+    error.textContent = formatCopy("Выберите дату и время доставки позже забора.");
   }
   error.hidden=!invalid;
   if(invalid) invalid.open();
@@ -1407,10 +1430,10 @@ function renderCalc() {
   $("#f-date-back").hidden = s.trip !== "round";
   if (s.trip !== "round") $("#f-date-back").classList.remove("field--invalid");
   const res = calc(s);
-  $("#s-total").textContent = "от " + rub(res.total);
-  $("#s-lines").innerHTML = '<div><dt>Маршрут</dt><dd class="summary__wrap">' + s.from + ' → ' + s.to + '</dd></div>'
-    + res.lines.map(l => '<div><dt>' + l[0] + '</dt><dd>' + rub(l[1]) + '</dd></div>').join("");
-  $("#m-total").textContent = "от " + rub(res.total);
+  $("#s-total").textContent = priceFrom(res.total);
+  $("#s-lines").innerHTML = '<div><dt>Маршрут</dt><dd class="summary__wrap">' + formatCopy(s.from + ' → ' + s.to) + '</dd></div>'
+    + res.lines.map(l => '<div><dt>' + formatCopy(l[0]) + '</dt><dd>' + rub(l[1]) + '</dd></div>').join("");
+  $("#m-total").textContent = priceFrom(res.total);
 }
 $("#calc-form").addEventListener("change", e => {
   if (e.target.name === "c-trip") { setTrip(e.target.value); syncAll(true); }
@@ -1549,7 +1572,7 @@ $("#calc-form").addEventListener("submit", e => {
     isSubmitting = false;
     $("#c-submit").disabled = false;
     const dir = s.trip === "round" ? "туда и обратно" : "в одну сторону";
-    $("#success-text").textContent = s.from + " → " + s.to + ", " + dir + ", " + places + " " + plural(places, "комплект", "комплекта", "комплектов") + ". Предварительно от " + rub(res.total) + ". Менеджер свяжется с вами по телефону, чтобы подтвердить точную стоимость и время передачи.";
+    $("#success-text").textContent = formatCopy(s.from + " → " + s.to + ", " + dir + ", " + places + " " + plural(places, "комплект", "комплекта", "комплектов") + ". Предварительно " + priceFrom(res.total) + ". Менеджер свяжется с вами по телефону, чтобы подтвердить точную стоимость и время передачи.");
     $$(".calc__form .block").forEach(b => { b.hidden = true; });
     $("#success").classList.add("is-on");
     $(".summary").hidden = true;
@@ -1629,6 +1652,7 @@ function track(name, params) { (window.__events = window.__events || []).push({ 
 
 fillStatic();
 renderGeo();
+formatPageCopy();
 syncAll(false);
 </script>
 <script>
